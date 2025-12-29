@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swoosh | Premium Transport</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="glass-nav">
+            <div class="logo">Swoosh</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="navigate('home')">Home</a></li>
+                <li><a href="#" onclick="navigate('book')">Book a Ride</a></li>
+                <li><a href="#" onclick="navigate('status')">My Trips</a></li>
+            </ul>
+        </nav>
+
+        <!-- Home View -->
+        <section id="home" class="view active">
+            <div class="hero-content">
+                <h1>Move Freely.</h1>
+                <p>The premium transport experience you deserve. Fast, safe, and beautiful.</p>
+                <div class="cta-group">
+                    <button class="btn btn-primary" onclick="navigate('book')">Get Started</button>
+                    <button class="btn btn-secondary" onclick="navigate('status')">Track Status</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="circle-abstract"></div>
+                <div class="card-float">
+                    <span>Driver Arriving</span>
+                    <strong>2 mins</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking View -->
+        <section id="book" class="view">
+            <div class="form-container glass-panel">
+                <h2>Where to?</h2>
+                <div class="input-group">
+                    <label>Pickup Location</label>
+                    <input type="text" id="pickup" placeholder="e.g. Current Location">
+                </div>
+                <div class="input-group">
+                    <label>Destination</label>
+                    <input type="text" id="dropoff" placeholder="e.g. Airport Terminal 1">
+                </div>
+                
+                <div class="vehicle-select">
+                    <label>Select Ride</label>
+                    <div class="options">
+                        <div class="vehicle-card selected" onclick="selectVehicle(this, 'swoosh-x')">
+                            <span class="v-icon">🚗</span>
+                            <div class="v-info">
+                                <strong>Swoosh X</strong>
+                                <span>Standard</span>
+                            </div>
+                            <span class="price">$12.50</span>
+                        </div>
+                        <div class="vehicle-card" onclick="selectVehicle(this, 'swoosh-black')">
+                            <span class="v-icon">🚘</span>
+                            <div class="v-info">
+                                <strong>Black</strong>
+                                <span>Premium</span>
+                            </div>
+                            <span class="price">$24.00</span>
+                        </div>
+                        <div class="vehicle-card" onclick="selectVehicle(this, 'swoosh-van')">
+                            <span class="v-icon">🚐</span>
+                            <div class="v-info">
+                                <strong>Van</strong>
+                                <span>6 Seats</span>
+                            </div>
+                            <span class="price">$30.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary full-width" onclick="confirmBooking()">Request Ride</button>
+            </div>
+        </section>
+
+        <!-- Status View -->
+        <section id="status" class="view">
+            <div class="status-card glass-panel" id="status-content">
+                <!-- Content injected via JS -->
+                <div class="empty-state">
+                    <p>No active trips.</p>
+                    <button class="btn btn-secondary" onclick="navigate('book')">Book Now</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
